@@ -1,0 +1,17 @@
+services:
+  rph-studio:
+    build: .
+    container_name: rph-studio
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      DATA_DIR: "/app/data"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      VITE_GOOGLE_CLIENT_ID: "${VITE_GOOGLE_CLIENT_ID:-}"
+      VITE_GOOGLE_API_KEY: "${VITE_GOOGLE_API_KEY:-}"
+    volumes:
+      - ./data:/app/data
